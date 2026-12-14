@@ -2,9 +2,11 @@
 
 [简体中文](README.md) / **English**
 
-You hit snooze for the eighth time. Your alarm finally speaks up.
+**Hell, even my beat-up computer gets weekends off.**
 
-> Should I just go to work for you?
+Monday. Your boss sends over a folder called “Tiny tweaks.” Estimated copy time: two days off.
+
+You drag it straight to the trash.
 
 [**▶ Play in your browser**](https://celestialfaust.github.io/HumanOS/) · [Windows x64](https://github.com/CelestialFaust/HumanOS/releases/latest/download/HumanOS.exe) · [Offline HTML](https://github.com/CelestialFaust/HumanOS/releases/latest/download/HumanOS.html)
 
@@ -12,9 +14,13 @@ Select **EN** on the bottom right to switch languages.
 
 ![HumanOS startup screen](screenshots/english.png)
 
-This old computer runs one ordinary human, Monday through Sunday. You choose which train to take, whether to accept a tiny weekend job and how to answer a group chat that has been silent for seven years.
+HumanOS is a desktop sim about getting through one lousy week. You need sleep. You need dinner. You need money for dinner, so you take on extra work. Too much work and you blue-screen.
 
-Three events a day, up to 21 decisions a week. You might hear your teenage self singing on a rooftop. Or a few too many cabs might crash your system by Wednesday.
+Then the band chat lights up for the first time in seven years. Chen wants to know if you’re free Sunday. Same rooftop. One last go at the song you never finished.
+
+God, you’d love to.
+
+Something in the trash clears its throat.
 
 ### Controls
 

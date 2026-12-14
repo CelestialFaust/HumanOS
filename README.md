@@ -2,17 +2,23 @@
 
 **简体中文** / [English](README.en.md)
 
-你第八次按下「再睡五分钟」。闹钟终于开口了。
+**操蛋的世界，连我那台破电脑都有周末。**
 
-> 要不你睡，我替你去上班？
+星期一，主管发来一个文件夹，叫「小改一下」。预计复制时间：两个休息日。
+
+你把它拖进了回收站。
 
 [**▶ 在线玩**](https://celestialfaust.github.io/HumanOS/)　[下载 Windows 版](https://github.com/CelestialFaust/HumanOS/releases/latest/download/HumanOS.exe)　[下载离线 HTML](https://github.com/CelestialFaust/HumanOS/releases/latest/download/HumanOS.html)
 
 ![HumanOS 开机自检画面](screenshots/desktop.png)
 
-这台老电脑负责运行一个普通人的星期一到星期日。早上坐哪趟车，中午要不要接活，深夜要不要回复那条七年没响过的群消息，都归你管。
+《人类操作系统》是一款桌面模拟游戏。你要在一台老电脑上，想办法把这星期过完。困了得睡，饿了得吃，钱没了就得接活。活接多了，人会蓝屏。
 
-一天三件事，一周最多 21 次决定。你可能在天台听见十七岁的自己唱歌，也可能在星期三就因为打车太多而蓝屏。
+偏偏这时候，七年没动静的乐队群亮了。阿澄问你，周日要不要上天台，再唱一次当年没写完的歌。
+
+你当然想去。
+
+回收站里传来一声咳嗽。
 
 ![星期一早晨，闹钟申请工伤](screenshots/monday.png)
 
