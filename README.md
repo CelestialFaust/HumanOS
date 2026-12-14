@@ -4,9 +4,7 @@
 
 **操蛋的世界，连我那台破电脑都有周末。**
 
-星期一，主管发来一个文件夹，叫「小改一下」。预计复制时间：两个休息日。
-
-你把它拖进了回收站。
+都给我滚进回收站。
 
 [**▶ 在线玩**](https://celestialfaust.github.io/HumanOS/)　[下载 Windows 版](https://github.com/CelestialFaust/HumanOS/releases/latest/download/HumanOS.exe)　[下载离线 HTML](https://github.com/CelestialFaust/HumanOS/releases/latest/download/HumanOS.html)
 
