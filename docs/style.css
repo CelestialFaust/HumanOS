@@ -1,0 +1,238 @@
+*{box-sizing:border-box}
+:root{
+  --ink:#211f40;--ui:#e9e6df;--light:#fffef8;--shadow:#858194;--deep:#342e57;
+  --navy:#292777;--gold:#ffcb64;--task:48px;
+  --out:inset 2px 2px var(--light),inset -2px -2px var(--shadow);
+  --in:inset 2px 2px #777488,inset -2px -2px var(--light);
+  --mono:"Lucida Console",Consolas,"Courier New",monospace;
+  font:15px/1.45 "Microsoft YaHei UI","PingFang SC","Noto Sans SC",Tahoma,sans-serif;
+  color:var(--ink);background:#373178;user-select:none;
+}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100dvh}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;cursor:pointer;border:0;padding:0;touch-action:manipulation}
+button:disabled{color:#898697;cursor:default}
+button:focus-visible{outline:2px dashed #b44946;outline-offset:-5px}
+canvas{display:block;image-rendering:pixelated}
+h1,h2,p{margin:0}h1{font-size:22px;line-height:1.3}h2{font-size:17px}
+#desktop{flex:1;min-height:0;position:relative;isolation:isolate;overflow:hidden}
+#sky,#twinkle{width:100%;height:100%;position:absolute;pointer-events:none;inset:0}
+#twinkle{z-index:1}
+#twinkle i{background:#ffeebf;display:block;position:absolute;width:3px;height:3px;animation:blink 3s steps(3) infinite}
+@keyframes blink{0%,100%{opacity:.05}50%{opacity:1}}
+#shortcuts{position:absolute;top:24px;left:20px;display:flex;flex-direction:column;gap:17px;z-index:2}
+.shortcut{display:grid;justify-items:center;align-content:start;gap:5px;width:94px;color:white;white-space:nowrap;
+  font-weight:bold;font-size:14px;text-shadow:1px 2px #18153c,-1px -1px #292256,1px -1px #292256,-1px 1px #292256}
+.shortcut span{padding:1px 4px}
+.shortcut:hover span,.shortcut:focus-visible span,.shortcut.target span{background:#30228d;outline:1px dotted white}
+.shortcut:hover canvas,.shortcut.target canvas{transform:translateY(-3px)}
+.shortcut canvas{width:48px;height:48px;filter:drop-shadow(2px 3px #211b4959)}
+#roofCat{position:absolute;width:75px;z-index:2;transform:translate(-40%,-100%);filter:drop-shadow(1px 1px #120f43)}
+#roofCat canvas{width:100%}
+#roofCat:hover::after{content:"?";position:absolute;color:white;background:var(--ink);font:bold 16px var(--mono);padding:2px 8px;top:-20px;left:15px}
+.window,#menu{background:var(--ui);border:2px solid var(--ink);padding:4px;box-shadow:var(--out),5px 6px #24193e88;position:absolute;z-index:3;display:flex;flex-direction:column;
+  max-height:calc(100% - 16px);max-width:calc(100% - 18px)}
+.window{width:572px}
+#main.boot{width:584px}
+#vitals{width:248px}
+#tool{width:468px}
+.caption{height:32px;display:flex;gap:6px;align-items:center;color:white;background:linear-gradient(100deg,#252172 0%,#4042ac 65%,#5b72c7 100%);padding:4px 5px 4px 7px;
+ cursor:move;font-weight:700;touch-action:none;flex-shrink:0}
+.caption .icon{width:21px;height:21px;flex:none}
+.caption .title{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.3px;text-shadow:1px 1px #2c2668}
+.caption button,.btn,.task,.choice,#menu button{display:flex;align-items:center;justify-content:center;gap:7px}
+.caption button,.btn,.task,.choice{background:var(--ui);color:var(--ink);border:1px solid var(--ink);box-shadow:var(--out);min-width:0}
+.caption button{width:23px;height:22px;flex:none;color:#211d3a;font:bold 19px/1 var(--mono);padding-bottom:1px}
+.caption button.min{padding:0 0 5px}
+.caption button:active,.btn:not(:disabled):active,.task.active,.task:active,.choice:active{box-shadow:var(--in);transform:translate(1px,1px)}
+.btn,.choice{padding:9px 13px;font-weight:600;line-height:1.35;min-height:41px}
+.btn:not(:disabled):hover,.choice:hover{background:#fff8e8}
+.btn.primary{background:var(--gold);box-shadow:inset 2px 2px #fff5b8,inset -2px -2px #c07843;font-weight:700}
+.btn.primary:hover{background:#ffdf8c}
+.btn.flat{border:0;box-shadow:none;background:transparent}
+.btn.small{padding:5px 9px;font-size:13px;min-height:31px}
+.btn .icon,.task .icon{width:21px;height:21px;flex:none}
+.pane{min-height:0;overflow:auto;scrollbar-color:#aaa5b8 #d6d1cb;padding:14px;scrollbar-width:thin}
+.boot .pane{padding:12px 13px 14px}
+.inset{box-shadow:var(--in);padding:3px;background:#b5b2ba}
+.splash{position:relative;overflow:hidden}
+.splash:after{content:"";pointer-events:none;position:absolute;inset:2px;background:linear-gradient(transparent,#fff9dc77,#29245222);animation:scan .8s steps(20) both}
+@keyframes scan{from{transform:translateY(-100%)}to{transform:translateY(110%)}}
+.terminal p{animation:diagnose .12s steps(2) backwards}
+.terminal p:nth-child(2){animation-delay:.12s}
+.terminal p:nth-child(3){animation-delay:.24s}
+.terminal p:nth-child(4){animation-delay:.36s}
+@keyframes diagnose{from{opacity:0}to{opacity:1}}
+.splash canvas,.scene canvas{width:100%;height:auto}
+.splash .cn{position:absolute;top:62%;left:59.6%;transform:translateX(-50%);color:white;white-space:nowrap;
+  font-size:clamp(15px,1.4vw,19px);letter-spacing:6px;font-weight:900;line-height:1.6;text-shadow:2px 2px var(--ink),-1px -1px var(--ink),1px -1px var(--ink),-1px 1px var(--ink)}
+.terminal{margin:10px 0 13px;background:#201f3e;color:#f5f1df;padding:12px 16px;font:15px/1.65 var(--mono),"Microsoft YaHei UI",sans-serif;
+  border:2px solid #88839a;border-color:#797487 #fff #fff #797487}
+.terminal p{display:flex;align-items:baseline;gap:9px}
+.terminal i{flex:1;border-bottom:2px dotted #615e85;transform:translateY(-4px)}
+.terminal b{font-weight:normal;color:#a9cdfc}
+.terminal .warning{color:#ffc876}
+.terminal .danger{color:#ff989b}
+.terminal em{display:inline-block;background:#fece72;width:8px;height:15px;vertical-align:middle;margin-left:6px;animation:blink 1s steps(2) infinite}
+.row{display:flex;align-items:center;gap:8px}
+.row>.btn{flex:1}
+.boot .row>.btn{min-height:48px;font-size:16px;gap:11px}
+kbd{font:bold 13px/1 var(--mono);border:1px solid currentColor;padding:3px 5px;opacity:.74}
+.miniHead{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;gap:9px}
+.miniHead strong{font:700 15px var(--mono),"Microsoft YaHei UI",sans-serif}
+.miniHead .when{display:flex;align-items:center;gap:8px;color:var(--navy)}
+.miniHead .when canvas{width:19px;height:19px}
+.week{display:flex;gap:4px}
+.week i{background:#c8c4c9;border:1px solid #928e9e;width:21px;height:10px}
+.week i.done{background:#5654a2;border-color:#464276}
+.week i.now{background:var(--gold);border-color:#aa6333}
+.scene{background:#78728c;overflow:hidden}
+.story{padding:13px 4px 12px}
+.story p,.outcome p,.info p,.entry p{line-height:1.65;font-size:15px;margin:6px 0 0}
+.story p{min-height:3.3em}
+.choice{width:100%;justify-content:flex-start;margin-top:6px;min-height:48px;text-align:left;padding:7px 10px;gap:10px;background:#f1eee6}
+.choice:first-child{margin-top:0}
+.choice .num{font:700 15px var(--mono);color:#fff;background:#4b4882;width:23px;height:23px;display:grid;place-items:center;flex:none}
+.choice:hover .num{background:#ac482e}
+.choice:hover{border-color:#674128;background:#ffdf99}
+.choice .what{flex:1}
+.effects{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font:700 13px/1.3 var(--mono),"Microsoft YaHei UI",sans-serif}
+.effects span{white-space:nowrap}
+.plus{color:#284f9c}.minus{color:#ac314c}
+.bottom{margin-top:12px;padding-top:10px;border-top:1px solid #aaa5ab;box-shadow:inset 0 1px white;display:flex;align-items:center;gap:6px;justify-content:space-between}
+.bottom .btn{font-size:13px;padding:5px 9px;min-height:32px}
+.bottom .icon{width:17px;height:17px}
+.result{background:#fffbef;border:1px solid #9992a3;padding:13px 14px;box-shadow:var(--inset);min-height:112px;margin-bottom:8px}
+.result .effects{margin:7px 0;font-size:14px}
+.result p{line-height:1.65;margin-bottom:8px}
+.result .night{margin-top:8px;border-top:1px dashed #c7b8af;padding-top:7px;font-size:13px}
+.wide{width:100%}
+#vitals .pane{padding:10px 12px 12px}
+.badge{display:flex;align-items:center;gap:12px;margin-bottom:10px;border-bottom:1px solid #a6a1ae;padding-bottom:10px;box-shadow:0 1px var(--light)}
+.portrait{width:69px;height:69px;flex:none;background:#9790c4;border:2px solid #696278;border-color:#68617e #fff #fff #68617e}
+.badge b{font-size:16px}
+.badge small{display:block;font-size:13px;color:#55506f;margin-top:4px}
+.stat{margin-top:9px}
+.stat label{display:flex;justify-content:space-between;font-size:14px;font-weight:bold;align-items:center}
+.stat label b{font:bold 15px var(--mono)}
+.track{height:14px;background:#36324b;position:relative;border:2px solid;border-color:#332c4b white white #332c4b;margin:3px 0}
+.track i{display:block;height:100%;box-shadow:inset 0 2px #ffffff55}
+.track:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 2px),#36324b calc(5% - 2px) 5%)}
+.stat.low label{color:#b81f45}
+#vitals .note{font-size:12px;border-top:1px solid #aaa3ab;padding-top:10px;margin-top:14px;color:#514764}
+.inlineStats{display:none}
+#bar{background:#dddcd9;display:flex;align-items:stretch;gap:6px;padding:5px 7px;border-top:2px solid var(--light);box-shadow:0 -1px #464366;height:var(--task);flex:none;
+ position:relative;z-index:1000;padding-bottom:max(5px,env(safe-area-inset-bottom))}
+.task{font-size:14px;padding:3px 12px;white-space:nowrap;font-weight:bold;line-height:1.1}
+.task.active{background:repeating-conic-gradient(#e7e6e1 0 25%,#faf8ef 0 50%) 0/4px 4px}
+.task.app{width:180px;justify-content:flex-start;font-weight:500;padding:4px 8px}
+.task.app span{overflow:hidden;text-overflow:ellipsis}
+.task.start{font-size:16px;padding:2px 13px}
+.task.start canvas{width:25px;height:25px}
+.divider{width:2px;border-left:1px solid #8b8793;border-right:1px solid white;margin:1px 3px}
+#tray{display:flex;align-items:center;gap:1px;margin-left:auto;box-shadow:var(--in);padding:2px 6px;flex:none}
+#tray button{display:grid;place-items:center;min-width:35px;height:100%;font:700 14px var(--mono),"Microsoft YaHei UI",sans-serif}
+#tray button:hover{background:#ffffff61}
+#tray canvas{width:21px;height:21px}
+#clock{min-width:63px;text-align:center;font:15px var(--mono)}
+#menu{width:230px;bottom:2px;left:6px;padding-left:33px;z-index:9000}
+#menu .rail{position:absolute;left:4px;bottom:4px;top:4px;writing-mode:vertical-rl;transform:rotate(180deg);background:#302d7c;color:#dddafb;font:bold 19px var(--mono);padding:8px 2px}
+#menu button{justify-content:flex-start;padding:8px;gap:12px;width:100%}
+#menu button:hover{background:#322f84;color:white}
+#menu canvas{width:23px;height:23px}
+hr{border:0;border-top:1px solid #9590a1;border-bottom:1px solid white;margin:6px 0}
+#toast{position:absolute;z-index:10000;bottom:13px;left:50%;transform:translateX(-50%);box-shadow:3px 3px #201b4077;border:2px solid var(--ink);background:#fff1b0;padding:9px 14px;font-weight:bold;max-width:90%;width:max-content;font-size:14px;pointer-events:none}
+.info h2{margin-bottom:7px}
+.info p{margin:7px 0 12px}
+.info ul{padding-left:21px;line-height:1.65;margin:6px 0 12px}
+.entry{border-bottom:1px dotted #8a8199;padding:9px 1px}
+.entry small,.subtle{font-size:13px;color:#615d72}
+.entry p{margin:2px 0 5px;font-size:14px}
+.collection{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.collection button{display:flex;align-items:center;text-align:left;gap:8px;padding:9px;background:#fff8e8;box-shadow:var(--in);font-size:14px}
+.collection button.locked{background:#d8d3d0;color:#514968}
+.collection button:hover{background:#ffe3a9;color:var(--ink)}
+.collection canvas{width:27px;height:27px;flex:none}
+.outcome h1{margin-top:13px}
+.outcome .row{margin-top:12px}
+.outcome .row .btn{padding:9px 6px}
+.crash{background:#201a90;color:white;font-family:var(--mono),"Microsoft YaHei UI",sans-serif;line-height:1.7;padding:24px}
+.crash h2{display:table;margin:0 auto 18px;padding:1px 10px;background:#dbdae1;color:#201a90}
+.crash p{margin-bottom:17px}
+.crash code{display:block;margin:15px 0;color:#fff29c}
+.crash .btn{margin-top:12px}
+#arcade{width:100%;background:#242149;touch-action:none;cursor:crosshair}
+.arcadebar{display:flex;justify-content:space-between;font:bold 15px var(--mono),"Microsoft YaHei UI",sans-serif;margin-bottom:9px}
+.arctext{font-size:14px;min-height:3em;margin:9px 0}
+#tool .pane{padding:16px}
+#tool .row{margin-top:10px}
+#tool .pane>p{line-height:1.65}
+#tool .btn{padding:9px}
+#tool .heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#main.noSide .inlineStats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:7px}
+#main.noSide .stat{margin-top:0}
+#shortcuts.compact{top:5px}
+#shortcuts.compact span{display:none}
+@media(max-width:1060px){
+  #shortcuts{left:4px;gap:15px}
+  .shortcut{width:81px;font-size:13px}
+  #vitals{width:216px}
+}
+@media(max-width:930px){
+  .inlineStats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:7px}
+  .inlineStats .stat{margin:0}
+  .inlineStats label,.inlineStats label b{font-size:12px}
+  .inlineStats .track{height:9px}
+  .task.app{width:142px}
+}
+@media(max-height:720px){
+  #shortcuts{top:12px;gap:9px}
+  .shortcut{gap:2px;font-size:13px}
+  .shortcut canvas{width:40px;height:40px}
+  .pane{padding:10px}
+  .story{padding:9px 2px}
+  .story p{margin-top:4px}
+  .choice{min-height:40px;margin-top:4px}
+  .bottom{margin-top:7px;padding-top:7px}
+  .scene{max-height:134px}
+  .scene canvas{object-fit:cover;object-position:50% 47%;max-height:128px}
+}
+@media(max-width:700px){
+  :root{font-size:14px;--task:calc(44px + env(safe-area-inset-bottom))}
+  #shortcuts{top:14px;left:3px;right:3px;flex-direction:row;justify-content:space-evenly;gap:0}
+  .shortcut{width:19%;font-size:12px;gap:3px}
+  .shortcut canvas{width:35px;height:35px}
+  .shortcut span{padding:1px 0}
+  #roofCat{width:54px}
+  .window{max-width:calc(100% - 12px);box-shadow:var(--out),3px 4px #23173880;padding:3px}
+  .caption{font-size:14px;height:31px}
+  .caption button{height:23px;width:25px}
+  .pane,.boot .pane,#tool .pane{padding:9px}
+  .terminal{font-size:13px;line-height:1.75;padding:11px 10px}
+  .boot .row>.btn,.btn{font-size:14px;padding:8px 7px;gap:6px}
+  .boot .row>.btn{min-height:44px}
+  .splash .cn{font-size:12px;letter-spacing:3px}
+  h1{font-size:19px}
+  .story{padding:10px 2px}
+  .story p,.outcome p,.entry p,.info p{font-size:14px;min-height:0}
+  .choice{flex-wrap:wrap;column-gap:9px;row-gap:3px;font-size:14px;padding:7px 9px;min-height:48px}
+  .choice .effects{width:100%;margin-left:32px;font-size:12px;font-weight:500}
+  .btn.small,.bottom .btn{padding:5px 7px;font-size:12px;min-height:35px}
+  .miniHead strong{font-size:13px}
+  .week{gap:3px}.week i{width:14px;height:9px}
+  .task{font-size:13px;padding:3px 5px}
+  .task.app{flex:1;max-width:145px;padding:2px 5px}
+  .task.app.extra{flex:none;width:36px;justify-content:center}
+  .task.app.extra span,.divider,kbd{display:none}
+  .task.start{padding:2px 7px;font-size:14px}
+  #tray{padding:2px 3px}
+  #tray button{min-width:29px}
+  #clock{font-size:13px;min-width:46px}
+  #bar{gap:3px;padding-left:4px;padding-right:4px}
+  .crash{padding:16px}
+  .result{min-height:0}
+}
+@media(max-width:390px){#tray [data-act="full"]{display:none}.choice{min-height:44px}.bottom .btn{font-size:11px}.boot .row>.btn{font-size:13px}}
+@media(max-height:560px){#shortcuts{gap:3px}.shortcut canvas{width:32px;height:32px}.shortcut{font-size:12px}.scene{display:none}.splash{max-height:110px}.splash canvas{max-height:104px;object-fit:contain;background:#504fb9}.splash .cn{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important}.splash:after{display:none}}

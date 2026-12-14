@@ -1,0 +1,4 @@
+dist/
+*.tmp
+*.user
+__pycache__/
